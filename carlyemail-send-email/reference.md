@@ -74,7 +74,7 @@ Policy, not bugs. Report the reason rather than retrying.
 | `organization_unverified` | The owner has not confirmed the account, so it may email **only its own owner** | `request_verification_code`, then `verify_account` with the emailed code |
 | `recipient_blocked` | The address is on a send or reply block list | Tell the user. Do not work around it |
 | `recipient_not_allowed` | An allow list exists and this address is not on it | Adding to the allow list is the user's decision, not yours |
-| `daily_limit_reached` / `monthly_limit_reached` | Plan quota | Carries `Retry-After`. `upgrade_plan` returns a link the owner can open |
+| `daily_limit_reached` / `monthly_limit_reached` | Plan quota | Carries `Retry-After`. The fix names the tier, the price and the console address — give that to the account owner |
 | `attachment_too_large` | Over 25MB in total | Link to the file instead |
 | `send_at_in_past` | Scheduled for a time that has passed | Omit `send_at` to send now |
 | `draft_in_flight` | The scheduler already has it | Wait; it cannot be changed |

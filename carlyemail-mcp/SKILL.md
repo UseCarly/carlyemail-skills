@@ -95,6 +95,7 @@ real request is usually this.
 | `inbox_id_required` | Org has several inboxes and the tool needs one named | The error lists the candidates — ask which, do not pick |
 | `inbox_out_of_scope` | Key is scoped to one inbox, request named another | Use a key scoped to the org, or drop `inbox_id` |
 | `organization_unverified` on send | Owner has not confirmed the account yet | `request_verification_code`, then `verify_account` with the emailed code |
+| `inbox_limit_reached` and the other caps | Plan limit | The error names the tier, the price and the console address. Give the account owner that link — there is no tool that upgrades, deliberately |
 | Tool list is empty | Client cached a failed handshake | Reconnect; if it persists the client is sending the handshake for a protocol version the server does not advertise |
 
 ## Protocol versions

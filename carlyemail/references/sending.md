@@ -45,6 +45,7 @@ worker has claimed the draft, editing or deleting is refused with
 | `recipient_blocked` | On a send or reply block list |
 | `recipient_not_allowed` | An allow list exists and this address is not on it |
 | `daily_limit_reached` / `monthly_limit_reached` | Plan quota; carries `Retry-After` |
+| `inbox_limit_reached` and the other caps | Plan limit; the fix names the tier, the price and the console address |
 | `attachment_too_large` | Over 25MB |
 | `send_at_in_past` | Scheduled for a time that has passed |
 | `draft_in_flight` | The scheduler already claimed it |
@@ -66,3 +67,13 @@ of it, and the easiest way to lock an account out by accident.
 
 Blocked inbound mail is kept, not deleted: stored with the `blocked` label, out
 of default listings, raising `message.received.blocked`.
+
+## Upgrading
+
+There is no tool that upgrades a plan, and that is deliberate. A tool returning
+a checkout link is a purchase path inside the agent, and a purchase belongs in
+the account owner's own browser where they see the price before agreeing to it.
+
+Every quota error carries the tier, the price and `https://console.carlyemail.com`.
+Hand that to the account owner. Buying happens there, or through the REST
+billing routes for a caller that already has a human in front of it.

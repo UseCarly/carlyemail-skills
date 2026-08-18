@@ -1,6 +1,6 @@
 {
   "source": "mcp-tools.json",
-  "toolsSha256": "69556dfdac63453b35e3c4e1a5a835c03a6a917f97399c1f4015440209499749",
+  "toolsSha256": "a7858667de3971e7d924484d5e29c8dacaa4ae94a9dc060a14d77fed41638184",
   "tools": [
     "auth_me",
     "create_draft",
@@ -29,7 +29,6 @@
     "update_inbox",
     "update_message",
     "update_thread",
-    "upgrade_plan",
     "verify_account"
   ]
 }
