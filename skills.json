@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    "carlyemail-mcp",
+    "carlyemail-send-email",
+    "carlyemail",
+    "carlyemail-cli"
+  ],
+  "pluginExport": {
+    "mcpDependent": [
+      "carlyemail-send-email"
+    ],
+    "display": {
+      "carlyemail-mcp": {
+        "name": "CarlyEmail MCP Setup",
+        "short": "Connect a client to the CarlyEmail MCP server",
+        "prompt": "Use $carlyemail-mcp to connect or troubleshoot the CarlyEmail MCP server."
+      },
+      "carlyemail-send-email": {
+        "name": "CarlyEmail Send",
+        "short": "Draft, send, reply and forward mail",
+        "prompt": "Use $carlyemail-send-email to send, reply to, or forward email."
+      },
+      "carlyemail": {
+        "name": "CarlyEmail SDK",
+        "short": "Build against the CarlyEmail API",
+        "prompt": "Use $carlyemail to write or review code against the CarlyEmail SDK, CLI or REST API."
+      },
+      "carlyemail-cli": {
+        "name": "CarlyEmail CLI",
+        "short": "Run CarlyEmail from a shell",
+        "prompt": "Use $carlyemail-cli to operate CarlyEmail from the terminal."
+      }
+    }
+  }
+}
