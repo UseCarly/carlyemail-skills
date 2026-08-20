@@ -1,6 +1,6 @@
 ---
 name: carlyemail
-description: Build with the CarlyEmail Python or TypeScript SDK, CLI, or REST API — inboxes, messages, threads, drafts, scheduled sends, attachments, allow/block lists, webhooks, the event log, and programmatic agent sign-up. Use when writing or reviewing code against CarlyEmail. Do not use for driving an already-connected MCP server (carlyemail-send-email) or for setting up an MCP connection (carlyemail-mcp).
+description: Build with the CarlyEmail Python or TypeScript SDK, CLI, REST API, or the carlyemail-toolkit packages for agent frameworks — inboxes, messages, threads, drafts, scheduled sends, attachments, allow/block lists, webhooks, the event log, and programmatic agent sign-up. Use when writing or reviewing code against CarlyEmail. Do not use for driving an already-connected MCP server (carlyemail-send-email) or for setting up an MCP connection (carlyemail-mcp).
 ---
 
 # CarlyEmail SDK
@@ -81,6 +81,37 @@ Resources: `inboxes`, `messages`, `threads`, `drafts`, `lists`, `domains`,
 Python is snake_case (`carly.api_keys`, `batch_get`); TypeScript is camelCase
 (`carly.apiKeys`, `batchGet`). Methods take the inbox address as the first
 positional argument and a body object second.
+
+## Giving an agent framework the tools
+
+Do not hand-write email tools for an agent framework. `carlyemail-toolkit`
+ships the hosted MCP server's 25 tools — same names, descriptions and
+schemas — as native function tools over the REST API, for the OpenAI Agents
+SDK, LangChain (Python and JS), LiveKit Agents and the Vercel AI SDK.
+
+```bash
+pip install "carlyemail-toolkit[openai]"   # or [langchain], [livekit]
+npm install carlyemail-toolkit             # carlyemail-toolkit/ai-sdk, /langchain
+```
+
+```python
+from carlyemail_toolkit.openai import CarlyEmailToolkit
+
+tools = CarlyEmailToolkit().get_tools(["list_messages", "get_thread", "reply_to_message"])
+```
+
+```typescript
+import { CarlyEmailToolkit } from "carlyemail-toolkit/ai-sdk";
+
+const tools = new CarlyEmailToolkit().getTools();
+```
+
+Name only the tools the agent needs; an unknown name raises rather than being
+dropped. A key scoped to one inbox means no tool needs `inbox_id`. With several
+inboxes, reads of threads and drafts go org-wide and everything else refuses
+and names the inboxes — the same behaviour as the MCP server. Without a
+framework, `from carlyemail_toolkit import CarlyEmailToolkit` returns each tool's
+name, description, JSON Schema and a callable.
 
 ## Traps worth knowing
 
