@@ -141,6 +141,22 @@ bigger `limit`.
 
 `limit` is capped at 200 regardless of what is asked for.
 
+## Inbox settings worth knowing
+
+`update_inbox` does more than rename:
+
+- `forwarding: true` gives the inbox a `forwarding_address`. Mail forwarded
+  there lands in the inbox. Use it when the inbox's own address receives
+  somewhere else, such as a custom domain whose mail is on Gmail or Microsoft
+  365: set that mailbox to forward to the address, then read the provider's
+  confirmation email in the inbox and finish the step yourself.
+- `agent: {instructions, actions, tone}` switches on the built-in agent, which
+  acts on each new email without you. Actions:
+  `draft_reply, send_reply, forward, add_labels, assign, mark_spam, archive, trash`.
+  It uses only the
+  labels, teammates and forwarding addresses written in `instructions`.
+  `actions: []` turns it off. `get_inbox` shows the settings.
+
 ## Teams
 
 An organization can have several people, each an owner, admin or member, and
