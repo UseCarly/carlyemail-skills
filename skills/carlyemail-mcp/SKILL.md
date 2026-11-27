@@ -117,6 +117,20 @@ checking first if a modern client is getting old-era behaviour.
 `server/discover` lists the versions the server advertises. Nothing here needs
 configuring; it matters only when diagnosing a client that negotiates oddly.
 
+## Searching
+
+`search_messages`, `search_threads` and `search` take Gmail's syntax, so
+narrow in the query rather than paging through everything:
+
+```text
+invoice from:sam@gmail.com has:attachment newer_than:30d -label:done
+```
+
+`"exact phrase"`, `-word`, `from:`, `to:`, `subject:`, `label:` / `-label:`,
+`is:unread` / `is:read`, `has:attachment` (messages only), `after:YYYY-MM-DD`,
+`before:YYYY-MM-DD`, `newer_than:7d` / `older_than:1m`. Every plain word must
+appear somewhere; results are newest first.
+
 ## Reading more than one page
 
 Every list and search tool returns `next_page_token` when more remains. Pass it

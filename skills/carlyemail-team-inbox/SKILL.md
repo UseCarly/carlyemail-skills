@@ -47,6 +47,15 @@ A good loop for an agent working alongside people: take `assignee=none`,
 handle what you can, and assign the rest to whoever the person said owns that
 kind of mail (refunds to Maria, invoices to finance).
 
+## Being told instead of polling
+
+A webhook can wake an agent the moment a teammate hands it a thread. Create
+one with `"event_types": ["thread.assigned"]` (`POST /v0/webhooks`); each
+delivery carries the thread, the new assignee and who assigned it. Also
+available: `thread.unassigned`, `thread.labels.updated`, `draft.created`,
+`draft.updated`, `draft.sent`, `draft.deleted`. A webhook made without
+`event_types` gets only message and domain events, so name these to get them.
+
 ## Notes
 
 `add_note` with `thread_id` and `text` leaves a note on the conversation. It
