@@ -1,0 +1,27 @@
+{
+  "name": "carlyemail-skills",
+  "metadata": {
+    "description": "CarlyEmail for Claude Code: an inbox for your agent, plus the skills to use it well"
+  },
+  "owner": {
+    "name": "CarlyEmail",
+    "email": "support@calbotservice.com"
+  },
+  "plugins": [
+    {
+      "name": "carlyemail",
+      "description": "Give your agent its own email inbox: send, receive, reply on the thread, share it with a team, and handle mail from strangers safely.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://carlyemail.com",
+      "tags": [
+        "email",
+        "inbox",
+        "agent-inbox",
+        "mcp",
+        "inbound-email",
+        "team-inbox"
+      ]
+    }
+  ]
+}

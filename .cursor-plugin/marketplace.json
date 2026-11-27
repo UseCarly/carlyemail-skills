@@ -1,0 +1,13 @@
+{
+  "name": "carlyemail-skills",
+  "owner": {
+    "name": "CarlyEmail",
+    "email": "support@calbotservice.com"
+  },
+  "plugins": [
+    {
+      "name": "carlyemail",
+      "source": "./"
+    }
+  ]
+}

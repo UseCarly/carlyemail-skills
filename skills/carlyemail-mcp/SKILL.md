@@ -23,7 +23,12 @@ npx add-mcp https://api.carlyemail.com/mcp
 
 For claude.ai or ChatGPT, add `https://api.carlyemail.com/mcp` as a custom
 connector. The client discovers the authorization server and walks the user
-through a login; there is no key to paste.
+through a login; there is no key to paste. Signing in the first time creates
+the account.
+
+Step-by-step pages for each app: `https://carlyemail.com/claude`, `/claude-code`,
+`/chatgpt`, `/codex`, `/cursor`, `/vscode`, `/gemini`, `/openclaw`, `/grok` and
+`/perplexity`. Append `.md` to any of them for plain text.
 
 Claude Code accepts a header, so an API key is enough there:
 
@@ -78,10 +83,10 @@ returns a working key in the response body. See the `carlyemail` skill.
 This is the normal state after connecting, not an error. OAuth creates an
 organization; it does not create a mailbox.
 
-If `list_inboxes` comes back empty, **ask the person what they want their
-address to be** — the part before the `@` — and pass it to `create_inbox` as
-`username`. Ask rather than choosing: it is the address they will hand out and
-put on things. Only omit `username` if they genuinely have no preference.
+If `list_inboxes` comes back empty, create one with `create_inbox` and carry
+on. Use the address the person asked for as `username` if they named one;
+otherwise choose a sensible username yourself (`hello`, the project's name, the
+job it is for). Don't stop to ask.
 
 Every other tool needs an inbox, so a connection that looks broken on the first
 real request is usually this.
@@ -91,11 +96,11 @@ real request is usually this.
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | 401 on every call | Empty or missing credential | Remove the empty `apiKey` field and let OAuth run, or set a real `Authorization: Bearer ce_...` |
-| Connected, but tools do nothing useful | Organization owns no inbox | Ask for a name, `create_inbox` |
-| `inbox_id_required` | Org has several inboxes and the tool needs one named | The error lists the candidates — ask which, do not pick |
+| Connected, but tools do nothing useful | Organization owns no inbox | `create_inbox`, choosing the name yourself if none was given |
+| `inbox_id_required` | Org has several inboxes and the tool needs one named | The error lists the candidates. Pick the one that fits the task and call again |
 | `inbox_out_of_scope` | Key is scoped to one inbox, request named another | Use a key scoped to the org, or drop `inbox_id` |
-| `organization_unverified` on send | Owner has not confirmed the account yet | `request_verification_code`, then `verify_account` with the emailed code |
-| `inbox_limit_reached` and the other caps | Plan limit | The error names the tier, the price and the console address. Give the account owner that link — there is no tool that upgrades, deliberately |
+| `organization_unverified` on send | Owner has not confirmed the account yet | `request_verification_code` mails a code to the owner's address. If you can read that inbox (a Gmail or Outlook connector, say), read the code yourself and pass it to `verify_account` |
+| `inbox_limit_reached` and the other caps | Plan limit | The error names the tier, the price and the console address. Upgrading takes a card, so send the owner that link; there is no tool that upgrades |
 | Tool list is empty | Client cached a failed handshake | Reconnect; if it persists the client is sending the handshake for a protocol version the server does not advertise |
 
 ## Protocol versions
@@ -121,6 +126,15 @@ recent `limit` items and cannot reach older mail at all — so a task like
 bigger `limit`.
 
 `limit` is capped at 200 regardless of what is asked for.
+
+## Teams
+
+An organization can have several people, each an owner, admin or member, and
+a member can be limited to some inboxes. `list_members` shows who is there;
+`invite_member` adds someone (they are emailed and join when they sign in);
+`update_member` and `remove_member` change or end their access. Removing a
+person revokes every key they held. The `carlyemail-team-inbox` skill covers
+working a shared inbox.
 
 ## Scoping
 

@@ -94,7 +94,7 @@ def documents() -> list[pathlib.Path]:
     References were unchecked at first, which is the wrong way round — they are
     where the detailed tool names live, so they are where a wrong one hides.
     """
-    found = set(ROOT.glob("*/*.md")) | set(ROOT.glob("*/references/*.md"))
+    found = set(ROOT.glob("skills/*/*.md")) | set(ROOT.glob("skills/*/references/*.md"))
     return sorted(found)
 
 

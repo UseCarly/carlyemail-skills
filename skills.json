@@ -3,12 +3,15 @@
   "skills": [
     "carlyemail-mcp",
     "carlyemail-send-email",
+    "carlyemail-agent-inbox",
+    "carlyemail-team-inbox",
     "carlyemail",
     "carlyemail-cli"
   ],
   "pluginExport": {
     "mcpDependent": [
-      "carlyemail-send-email"
+      "carlyemail-send-email",
+      "carlyemail-team-inbox"
     ],
     "display": {
       "carlyemail-mcp": {
@@ -30,6 +33,16 @@
         "name": "CarlyEmail CLI",
         "short": "Run CarlyEmail from a shell",
         "prompt": "Use $carlyemail-cli to operate CarlyEmail from the terminal."
+      },
+      "carlyemail-agent-inbox": {
+        "name": "CarlyEmail Agent Inbox",
+        "short": "Read mail from strangers safely",
+        "prompt": "Use $carlyemail-agent-inbox to set up an inbox an agent reads and acts on."
+      },
+      "carlyemail-team-inbox": {
+        "name": "CarlyEmail Team Inbox",
+        "short": "Share an inbox with people and other agents",
+        "prompt": "Use $carlyemail-team-inbox to assign threads, leave notes, or manage who is on the team."
       }
     }
   }

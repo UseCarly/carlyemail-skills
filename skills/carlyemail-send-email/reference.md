@@ -78,7 +78,7 @@ Policy, not bugs. Report the reason rather than retrying.
 | `attachment_too_large` | Over 25MB in total | Link to the file instead |
 | `send_at_in_past` | Scheduled for a time that has passed | Omit `send_at` to send now |
 | `draft_in_flight` | The scheduler already has it | Wait; it cannot be changed |
-| `missing_recipient` / `missing_body` | Nothing to send | Ask for what is missing |
+| `missing_recipient` / `missing_body` | Nothing to send | Fill it in from the request, or from the thread you are replying to, and call again |
 
 A block that came from a hard bounce or a spam complaint is **read-only and
 cannot be removed**. Continuing to mail an address that complained is what gets

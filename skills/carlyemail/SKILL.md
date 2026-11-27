@@ -26,18 +26,23 @@ from carlyemail import CarlyEmail
 
 carly = CarlyEmail()  # reads CARLYEMAIL_API_KEY
 out = carly.agent.sign_up({
-    "human_email": "owner@example.com",   # a code is emailed here
+    "human_email": "maria@gmail.com",   # the owner: a person's own address
     "username": "support",
 })
 # out["api_key"], out["inbox_id"], out["organization_id"]
 ```
 
 The key works immediately but is deliberately weak: the account can read its
-own mail and **email only the owner address it signed up with** until someone
-confirms the code. That is the whole abuse gate, and it is why an agent can
-prove its send/receive loop before a human is involved.
+own mail and **email only the owner address it signed up with** until the
+owner's address is confirmed. That is the whole abuse gate, and it is why an
+agent can prove its send/receive loop before a human is involved.
+
+Sign-up sends no code. Request one when the account needs to email anyone
+else; it goes to the owner's address. If you can read that inbox, read the
+code yourself.
 
 ```python
+carly.agent.request_verification_code()
 carly.agent.verify({"otp_code": "123456"})   # now it can email anyone
 ```
 

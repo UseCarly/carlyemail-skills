@@ -1,7 +1,8 @@
 {
   "source": "mcp-tools.json",
-  "toolsSha256": "a7858667de3971e7d924484d5e29c8dacaa4ae94a9dc060a14d77fed41638184",
+  "toolsSha256": "aae8752410aa2d2857118c54fb919f89ce142a0480460eba42e299ab77c07e66",
   "tools": [
+    "add_note",
     "auth_me",
     "create_draft",
     "create_inbox",
@@ -14,10 +15,13 @@
     "get_draft",
     "get_inbox",
     "get_thread",
+    "invite_member",
     "list_drafts",
     "list_inboxes",
+    "list_members",
     "list_messages",
     "list_threads",
+    "remove_member",
     "reply_to_message",
     "request_verification_code",
     "search",
@@ -27,6 +31,7 @@
     "send_message",
     "update_draft",
     "update_inbox",
+    "update_member",
     "update_message",
     "update_thread",
     "verify_account"

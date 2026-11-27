@@ -1,0 +1,22 @@
+{
+  "name": "carlyemail",
+  "displayName": "CarlyEmail",
+  "description": "Give your agent its own email inbox: send, receive, reply on the thread, share it with a team, and handle mail from strangers safely.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "CarlyEmail",
+    "url": "https://carlyemail.com"
+  },
+  "homepage": "https://carlyemail.com",
+  "repository": "https://github.com/UseCarly/carlyemail-skills",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "inbox",
+    "agent-inbox",
+    "mcp",
+    "carlyemail",
+    "inbound-email"
+  ]
+}
